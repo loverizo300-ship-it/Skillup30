@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillUp 30</title>
+<style>
+:root{--cream:#fffaf2;--lav:#e9ddff;--pink:#f9dce8;--ink:#493d56;--muted:#82778b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 18px 20px;background:linear-gradient(120deg,var(--lav),var(--pink));border-radius:0 0 28px 28px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}h1{margin:0;font-size:28px}header p{margin:5px 0 0}.stats{display:flex;gap:10px;margin:16px 0}.stat{background:#ffffffb8;padding:12px 15px;border-radius:16px;flex:1}.stat b{display:block;font-size:23px}
+nav{display:flex;gap:8px;overflow:auto;padding:16px 0}button{border:0;border-radius:13px;padding:11px 14px;background:var(--lav);color:var(--ink);font-weight:650;cursor:pointer}button.active{background:#75618f;color:white}
+main{padding-bottom:40px}.panel{background:white;border:1px solid #eee5f2;border-radius:20px;padding:17px;margin:10px 0;box-shadow:0 4px 16px #493d560c}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:17px;margin:0 0 6px}.muted{color:var(--muted);font-size:14px}.progress{height:10px;background:#f0eaf3;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#b49ad8;width:0}
+.lesson{display:flex;gap:12px;align-items:flex-start}.lesson input{width:20px;height:20px;margin-top:4px;accent-color:#9076b4}.lesson .body{flex:1}.tag{display:inline-block;background:#fff0f5;padding:3px 9px;border-radius:20px;font-size:12px;margin-bottom:6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #e6dce9;border-radius:11px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 10px}textarea{min-height:75px}label{font-size:14px;font-weight:650}
+.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}ul{padding-left:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>SkillUp 30 ✿</h1><p>Belajar keterampilan kerja sedikit demi sedikit, sampai siap melamar.</p>
+<div class="stats"><div class="stat"><b id="done">0/30</b><span class="muted">Materi selesai</span></div><div class="stat"><b id="pct">0%</b><span class="muted">Progres belajar</span></div></div><div class="progress"><span id="bar"></span></div></div></header>
+<div class="wrap"><nav><button class="active" data-tab="learn">Materi 30 Hari</button><button data-tab="portfolio">Portofolio</button><button data-tab="jobs">Lamaran Kerja</button></nav>
+<main>
+<section id="learn"><div class="panel"><h2>Rencana belajar</h2><p class="muted">Kerjakan fleksibel sekitar 1–2 jam sehari. Centang materi setelah selesai. Catatan tersimpan di browser perangkat ini.</p></div><div id="lessons"></div></section>
+<section id="portfolio" class="hidden"><div class="panel"><h2>Portofolio latihan</h2><label>Nama proyek</label><input id="pname" placeholder="Contoh: Database karyawan sederhana"><label>Deskripsi</label><textarea id="pdesc" placeholder="Apa yang kamu buat dan pelajari?"></textarea><label>Tautan (opsional)</label><input id="plink" placeholder="https://..."><button id="addp">Simpan proyek</button></div><div id="plist"></div></section>
+<section id="jobs" class="hidden"><div class="panel"><h2>Pelacak lamaran kerja</h2><label>Perusahaan</label><input id="company" placeholder="Nama perusahaan"><label>Posisi</label><input id="role" placeholder="Admin / HR Staff / lainnya"><div class="row"><div><label>Tanggal melamar</label><input id="date" type="date"></div><div><label>Status</label><select id="status"><option>Terkirim</option><option>Dipanggil interview</option><option>Tes seleksi</option><option>Diterima</option><option>Ditolak</option></select></div></div><button id="addj">Simpan lamaran</button></div><div id="jlist"></div></section>
+</main><p class="muted" style="text-align:center;padding-bottom:20px">SkillUp 30 · Versi offline sederhana. Data hanya tersimpan di browser ini.</p></div>
+<script>
+const curriculum=[
+["Dasar Excel & Google Sheets","Mengenal sel, baris, kolom, sheet, dan format tabel.","Buat database 8 karyawan fiktif."],
+["Input dan merapikan data","Atur lebar kolom, format teks, border, dan header.","Rapikan database karyawan."],
+["Sort dan Filter","Urutkan data dan tampilkan data sesuai kriteria.","Filter karyawan berdasarkan divisi."],
+["Rumus SUM dan AVERAGE","Hitung total dan nilai rata-rata.","Buat rekap angka sederhana."],
+["COUNT, COUNTA, MAX, MIN","Hitung jumlah data dan nilai tertinggi/terendah.","Gunakan empat rumus pada data latihan."],
+["Rumus IF","Buat keputusan otomatis berdasarkan kondisi.","Tentukan status berdasarkan nilai."],
+["COUNTIF dan SUMIF","Hitung atau jumlahkan data dengan kriteria.","Hitung jumlah karyawan tiap divisi."],
+["Rekap data sederhana","Susun ringkasan data yang mudah dibaca.","Buat laporan singkat dari database."],
+["Latihan Excel admin","Gabungkan input, format, filter, dan rumus.","Selesaikan tugas administrasi mini."],
+["Microsoft Word dasar","Atur font, paragraf, margin, dan spasi.","Buat dokumen satu halaman."],
+["Surat resmi","Pelajari bagian surat dan bahasa formal.","Buat surat undangan rapat."],
+["Format laporan","Gunakan judul, subjudul, tabel, dan nomor halaman.","Buat laporan kegiatan singkat."],
+["Pengelolaan dokumen","Pahami penamaan file dan struktur folder.","Buat sistem folder arsip digital."],
+["Administrasi email","Pelajari subjek, salam, isi, dan lampiran.","Tulis email pengiriman dokumen."],
+["Layanan pelanggan","Latih komunikasi sopan dan responsif.","Buat jawaban untuk tiga pertanyaan pelanggan."],
+["Dasar administrasi HR","Kenali data karyawan dan dokumen personalia.","Buat daftar dokumen karyawan."],
+["Database karyawan","Pahami kolom penting dan kerahasiaan data.","Buat database karyawan fiktif."],
+["Administrasi absensi","Catat kehadiran dan rekap sederhana.","Buat tabel absensi mingguan."],
+["Administrasi rekrutmen","Pahami alur lowongan sampai seleksi.","Buat tracker kandidat."],
+["Jadwal interview","Atur jadwal dan komunikasi kandidat.","Buat jadwal interview simulasi."],
+["Etika dan kerahasiaan kerja","Kenali etika komunikasi dan perlindungan data.","Tulis lima aturan kerja profesional."],
+["Simulasi tugas admin","Kerjakan permintaan dokumen dan rekap data.","Selesaikan simulasi tugas harian."],
+["Simulasi HR pemula","Gabungkan database, absensi, dan kandidat.","Buat mini file administrasi HR."],
+["Simulasi customer service","Latih respons atas keluhan sederhana.","Buat tiga skenario respons pelanggan."],
+["Menyusun CV","Tulis pengalaman dan keterampilan secara jujur.","Perbarui CV satu halaman."],
+["Membuat portofolio","Pilih bukti latihan yang layak ditampilkan.","Masukkan dua proyek latihan."],
+["Mencari lowongan","Periksa jobdesk, syarat, lokasi, dan kredibilitas.","Simpan lima lowongan relevan."],
+["Melamar kerja","Sesuaikan CV dan pesan lamaran.","Buat satu draf lamaran."],
+["Latihan interview","Latih perkenalan dan contoh pengalaman.","Jawab lima pertanyaan interview."],
+["Evaluasi akhir","Tinjau hasil latihan dan rencana berikutnya.","Pilih tiga keterampilan untuk terus dilatih."]
+];
+const key='skillup30_single_v1';let data=JSON.parse(localStorage.getItem(key)||'{"done":[],"notes":{},"projects":[],"jobs":[]}');
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function render(){let n=data.done.length;document.getElementById('done').textContent=n+'/30';document.getElementById('pct').textContent=Math.round(n/30*100)+'%';document.getElementById('bar').style.width=n/30*100+'%';
+document.getElementById('lessons').innerHTML=curriculum.map((x,i)=>`<div class="panel"><div class="lesson"><input type="checkbox" ${data.done.includes(i)?'checked':''} onchange="toggle(${i},this.checked)"><div class="body"><span class="tag">Hari ${i+1} · ${i<9?'Minggu 1':i<15?'Minggu 2':i<21?'Minggu 3':'Minggu 4'}</span><h3>${x[0]}</h3><p><b>Materi:</b> ${x[1]}</p><p><b>Tugas:</b> ${x[2]}</p><label>Catatan belajar</label><textarea placeholder="Tulis catatanmu..." onchange="note(${i},this.value)">${(data.notes[i]||'').replace(/</g,'&lt;')}</textarea></div></div></div>`).join('');
+document.getElementById('plist').innerHTML=data.projects.map((p,i)=>`<div class="panel"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Buka tautan</a>`:''}<p><button onclick="del('projects',${i})">Hapus</button></p></div>`).join('');
+document.getElementById('jlist').innerHTML=data.jobs.map((j,i)=>`<div class="panel"><h3>${esc(j.role)} · ${esc(j.company)}</h3><p class="muted">${esc(j.date)} · ${esc(j.status)}</p><button onclick="del('jobs',${i})">Hapus</button></div>`).join('')}
+function toggle(i,v){data.done=data.done.filter(x=>x!==i);if(v)data.done.push(i);save()}function note(i,v){data.notes[i]=v;localStorage.setItem(key,JSON.stringify(data))}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function del(k,i){data[k].splice(i,1);save()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['learn','portfolio','jobs'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab))});
+document.getElementById('addp').onclick=()=>{let name=pname.value.trim();if(!name)return alert('Isi nama proyek dulu.');data.projects.push({name,desc:pdesc.value,link:plink.value});pname.value=pdesc.value=plink.value='';save()};
+document.getElementById('addj').onclick=()=>{let company=document.getElementById('company').value.trim(),role=document.getElementById('role').value.trim();if(!company||!role)return alert('Isi perusahaan dan posisi dulu.');data.jobs.push({company,role,date:document.getElementById('date').value,status:document.getElementById('status').value});document.getElementById('company').value=document.getElementById('role').value='';save()};render();
+</script></body></html>
